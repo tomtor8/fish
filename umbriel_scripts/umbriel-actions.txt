@@ -1,0 +1,89 @@
+# FOCUS
+column-focus-first             : Focus the first column in the workspace
+column-focus-last              : Focus the last column in the workspace
+column-focus-tab-next          : Focus the next tab in the focused tab group
+column-focus-tab-previous      : Focus the previous tab in the focused tab group
+output-focus-down              : Focus the output below
+output-focus-left              : Focus the output to the left
+output-focus-next              : Focus the next output, wrapping around
+output-focus-previous          : Focus the previous output, wrapping around
+output-focus-right             : Focus the output to the right
+output-focus-up                : Focus the output above
+window-focus-down              : Focus the next window down in the column
+window-focus-last              : Focus the previously focused window
+window-focus-left              : Focus the window to the left
+window-focus-next              : Focus the next window in layout order
+window-focus-or-output-down    : Focus down, or the output below at the edge
+window-focus-or-output-left    : Focus left, or the output left at the edge
+window-focus-or-output-right   : Focus right, or the output right at the edge
+window-focus-or-output-up      : Focus up, or the output above at the edge
+window-focus-or-workspace-down : Focus down, or the next workspace at the edge
+window-focus-or-workspace-up   : Focus up, or the previous workspace at the edge
+window-focus-previous          : Focus the previous window in layout order
+window-focus-right             : Focus the window to the right
+window-focus-switch-floating   : Focus the last window of the opposite floating state
+window-focus-up                : Focus the next window up in the column
+workspace-focus-last           : Focus the previously active workspace
+
+# Move & size
+  column-center                                                                          Center the focused column in the viewport
+  column-move-left                                                                       Move the focused column one position left
+  column-move-right                                                                      Move the focused column one position right
+  column-move-to-first                                                                   Move the focused column to the first position
+  column-move-to-last                                                                    Move the focused column to the last position
+  column-move-to-output-down                                                             Move the focused column to the output below
+  column-move-to-output-left                                                             Move the focused column to the output left
+  column-move-to-output-right                                                            Move the focused column to the output right
+  column-move-to-output-up                                                               Move the focused column to the output above
+  layout-master-count-decrease                                                           Demote the last master window to the stack
+  layout-master-count-increase                                                           Promote the first stack window to master
+  layout-scroll-down                                                                     Scroll the strip toward its end
+  layout-scroll-drag                                                                     Pan the strip while the bound button is held
+  layout-scroll-left                                                                     Scroll the strip toward its start
+  layout-scroll-right                                                                    Scroll the strip toward its end
+  layout-scroll-up                                                                       Scroll the strip toward its start
+  layout-toggle-split                                                                    Toggle the focused tile's dwindle split direction
+  window-center                                                                          Center the focused floating window on its output
+  window-clear-region                                                                    Restore the window's normal position and size
+  window-consume-from-left                                                               Pull the left column's window into the focused column
+  window-consume-from-right                                                              Pull the right column's window into the focused column
+  window-consume-left                                                                    Stack the focused window into the column left
+  window-consume-or-expel-left                                                           Split the window out, or stack it into the column left
+  window-consume-or-expel-right                                                          Split the window out, or stack it into the column right
+  window-consume-right                                                                   Stack the focused window into the column right
+  window-cycle-primary-extent                                                            Cycle the focused area's primary extent through presets
+  window-cycle-primary-extent-back                                                       Cycle the primary extent presets in reverse
+  window-cycle-secondary-extent                                                          Cycle the focused area's secondary extent through presets
+  window-cycle-secondary-extent-back                                                     Cycle the secondary extent presets in reverse
+  window-modify-height-down <delta>                                                      Resize the focused window from its bottom edge
+  window-modify-height-up <delta>                                                        Resize the focused window from its top edge
+  window-modify-primary-extent <delta>                                                   Change the focused area's primary extent by a fraction
+  window-modify-secondary-extent <delta>                                                 Change the focused area's secondary extent by a fraction
+  window-modify-width-left <delta>                                                       Resize the focused column from its left edge
+  window-modify-width-right <delta>                                                      Resize the focused column from its right edge
+  window-move-by <delta-x> <delta-y> [--window <window-id>]                              Move the floating window by logical pixels
+  window-move-down                                                                       Move down in its column, or a float to the bottom edge
+  window-move-left                                                                       Move the focused window left, or a float to the left edge
+  window-move-or-output-down                                                             Move down, or the column to the output below
+  window-move-or-output-left                                                             Move the column left, or to the output left
+  window-move-or-output-right                                                            Move the column right, or to the output right
+  window-move-or-output-up                                                               Move up, or the column to the output above
+  window-move-or-workspace-down                                                          Move down, or to the next workspace at the edge
+  window-move-or-workspace-up                                                            Move up, or to the previous workspace at the edge
+  window-move-right                                                                      Move the focused window right, or a float to the right edge
+  window-move-to-output-down                                                             Move the focused window to the output below
+  window-move-to-output-left                                                             Move the focused window to the output left
+  window-move-to-output-next                                                             Move the focused window to the next output
+  window-move-to-output-previous                                                         Move the focused window to the previous output
+  window-move-to-output-right                                                            Move the focused window to the output right
+  window-move-to-output-up                                                               Move the focused window to the output above
+  window-move-up                                                                         Move up in its column, or a float to the top edge
+  window-set-primary-extent <fraction>                                                   Set the focused area's primary extent fraction
+  window-set-region <left|right|top|bottom|top_left|top_right|bottom_left|bottom_right>  Place the stacking window in a half or quarter
+  window-set-secondary-extent <fraction>                                                 Set the focused area's secondary extent fraction
+  window-swap-down                                                                       Swap with the window below
+  window-swap-left                                                                       Swap with the window to the left
+  window-swap-next                                                                       Swap with the next window in layout order
+  window-swap-previous                                                                   Swap with the previous window in layout order
+  window-swap-right                                                                      Swap with the window to the right
+  window-swap-up                                                                         Swap with the window above
