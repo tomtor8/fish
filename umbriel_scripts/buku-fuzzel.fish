@@ -1,14 +1,17 @@
 #!/usr/bin/env fish
 
-if test $XDG_CURRENT_DESKTOP != "umbriel"
-    notify-send -i dialog-error Error "Umbriel is NOT the current desktop!"
-    exit 1
-end
+set -l desktop (string lower -- $XDG_CURRENT_DESKTOP)
 
-if not test -e ~/.local/bin/buku
+if not command -q buku
     notify-send -i dialog-error Error "Buku bookmark manager not found!"
     exit 1
 end
+
+if not command -q zen
+    notify-send -i dialog-error Error "Zen browser binary not found!"
+    exit 1
+end
+
 # Select the bookmark
 # Fuzzel exit status is captured automatically in $status
 set -l selection (~/.local/bin/buku --nostdin -p -f 5 | \
@@ -39,13 +42,18 @@ end
 set id (echo "$selection" | awk '{print $1}')
 set url (~/.local/bin/buku -p "$id" --format 1 | awk -F'\t' '{print $2}')
 
-if test -e ~/.local/bin/zen
-    umbriel msg spawn ~/.local/bin/zen --new-tab "$url"
-    or begin
-        notify-send -i dialog-error Error "Umbriel failed to spawn Zen browser!"
+switch "$desktop"
+    case umbriel
+        umbriel msg spawn ~/.local/bin/zen --new-tab "$url"
+        or begin
+            notify-send -i dialog-error Error "Umbriel failed to spawn Zen browser!"
+            exit 1
+        end
+    case hyprland
+        echo "Hyprland commands go here"
+    case niri
+        echo "Niri commands go here"
+    case '*'
+        notify-send -i dialog-error Error "This desktop doesn't support this script!"
         exit 1
-    end
-else
-    notify-send -i dialog-error Error "Zen browser binary not found!"
-    exit 1
 end
