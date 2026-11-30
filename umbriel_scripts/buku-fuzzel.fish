@@ -39,21 +39,23 @@ if test -z "$selection"
     exit 1
 end
 
-set id (echo "$selection" | awk '{print $1}')
-set url (~/.local/bin/buku -p "$id" --format 1 | awk -F'\t' '{print $2}')
+set -l id (echo "$selection" | awk '{print $1}')
+set -l url (~/.local/bin/buku -p "$id" --format 1 | awk -F'\t' '{print $2}')
+
+set -l cmd "$HOME/.local/bin/zen --new-tab "(string escape -- $url)
 
 switch "$desktop"
     case umbriel
-        umbriel msg spawn ~/.local/bin/zen --new-tab "$url"
-        or begin
-            notify-send -i dialog-error Error "Umbriel failed to spawn Zen browser!"
-            exit 1
-        end
+        umbriel msg spawn "$cmd"
     case hyprland
-        echo "Hyprland commands go here"
+        hyprctl dispatch "hl.dsp.exec_cmd([[$cmd]])"
     case niri
-        echo "Niri commands go here"
+        niri msg action spawn -- "$cmd"
     case '*'
-        notify-send -i dialog-error Error "This desktop doesn't support this script!"
+        notify-send -i dialog-error Error "This desktop doesn't support the buku script!"
         exit 1
+end
+or begin
+    notify-send -i dialog-error Error "Zen browser failed to launch!"
+    exit 1
 end
