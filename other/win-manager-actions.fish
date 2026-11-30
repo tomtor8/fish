@@ -22,9 +22,9 @@ or begin
 end
 
 set -l pick (
-    sort --ignore-case --stable --field-separator : --key 2,2 $actions_file |
+    sort --ignore-case --stable --field-separator '#' --key 2,2 $actions_file |
     fuzzel --dmenu --width 60 --prompt "Actions > " \
-        --nth-delimiter=":" --accept-nth="1" --with-nth="2"
+        --nth-delimiter="#" --accept-nth="1" --with-nth="2"
 )
 
 set -l fuzzel_status $status

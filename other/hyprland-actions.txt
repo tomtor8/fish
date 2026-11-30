@@ -1,5 +1,11 @@
-hyprctl dispatch "hl.dsp.exec_cmd([[command]])" :Some Command
-hyprctl eval 'hl.config({ decoration = { dim_inactive = false } })' :Dim Disable
-hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.25 } })' :Dim Inactive Windows 25%
-hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.5 } })' :Dim Inactive Windows 50%
-hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.75 } })' :Dim Inactive Windows 75%
+hyprctl dispatch "hl.dsp.exec_cmd([[command]])" #Some Command
+hyprctl eval 'hl.config({ decoration = { dim_inactive = false } })' #Dim Disable
+hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.25 } })' #Dim Inactive Windows 25%
+hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.5 } })' #Dim Inactive Windows 50%
+hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.75 } })' #Dim Inactive Windows 75%
+hyprctl dispatch 'hl.dsp.group.lock("toggle")' #Group Lock Toggle
+noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet #Cheatsheet
+hyprctl dispatch 'hl.dsp.window.center()' #Window Center
+hyprctl dispatch 'hl.dsp.window.float({ action = "toggle" })' #Window Float Toggle
+hyprctl dispatch 'hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" })' #Window Fullscreen Toggle
+hyprctl dispatch 'hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" })' #Window Maximize Toggle

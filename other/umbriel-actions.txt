@@ -1,36 +1,36 @@
-umbriel config set layout.mode "'dwindle'" :Layout Dwindle All Workspaces
-umbriel msg workspace-set-layout dwindle :Layout Dwindle Focused Workspace
-umbriel config set layout.mode "'master'" :Layout Master All Workspaces
-umbriel msg workspace-set-layout master :Layout Master Focused Workspace
-umbriel msg workspace-move-down :Move Focused Workspace Down the List
-umbriel msg workspace-move-up :Move Focused Workspace Up the List
-umbriel msg workspace-move-to-output-left :Move Workspace to the Left Monitor/Output
-umbriel msg workspace-move-to-output-right :Move Workspace to the Right Monitor/Output
-umbriel msg config-reload :Reload the Configuration File
-umbriel config set layout.mode "'scrolling'" :Layout Scrolling All Workspaces
-umbriel msg workspace-set-layout scrolling :Layout Scrolling Focused Workspace
-umbriel config set layout.mode "'stacking'" :Layout Stacking All Workspaces
-umbriel msg workspace-set-layout stacking :Layout Stacking Focused Workspace
-umbriel msg window-set-region bottom :Stacking Window Bottom Half
-umbriel msg window-set-region bottom_left :Stacking Window Bottom Left Quarter
-umbriel msg window-set-region bottom_right :Stacking Window Bottom Right Quarter
-umbriel msg window-set-region left :Stacking Window Left Half
-umbriel msg window-set-region right :Stacking Window Righ Half
-umbriel msg window-set-region top :Stacking Window Top Half
-umbriel msg window-set-region top_left :Stacking Window Top Left Quarter
-umbriel msg window-set-region top_right :Stacking Window Top Right Quarter
-umbriel config set appearance.title_bar.mode "'off'" :Title Bars Off
-umbriel config set appearance.title_bar.mode "'on'" :Title Bars On
-umbriel msg window-toggle-floating :Toggle Floating Window
-umbriel msg window-toggle-fullscreen :Toggle Fullscreen Window
-umbriel msg window-toggle-maximize-to-edges :Toggle Maximize To Edges Window
-umbriel msg window-toggle-maximize :Toggle Maximize Window
-umbriel msg window-toggle-pinned :Toggle Pinned Window
-umbriel msg cheatsheet-toggle :Toggle the Keybind Cheatsheet
-umbriel msg window-center :Center Window
-~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.5 0.6 :Floating Size 50% x 60%
-~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.6 0.7 :Floating Size 60% x 70%
-~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.7 0.8 :Floating Size 70% x 80%
-~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.8 0.9 :Floating Size 80% x 90%
-~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.9 0.9 :Floating Size 90% x 90%
-~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.5 0.93 :Floating Size 50% x 93%
+umbriel config set layout.mode "'dwindle'" #Layout Dwindle All Workspaces
+umbriel msg workspace-set-layout dwindle #Layout Dwindle Focused Workspace
+umbriel config set layout.mode "'master'" #Layout Master All Workspaces
+umbriel msg workspace-set-layout master #Layout Master Focused Workspace
+umbriel msg workspace-move-down #Move Focused Workspace Down the List
+umbriel msg workspace-move-up #Move Focused Workspace Up the List
+umbriel msg workspace-move-to-output-left #Move Workspace to the Left Monitor/Output
+umbriel msg workspace-move-to-output-right #Move Workspace to the Right Monitor/Output
+umbriel msg config-reload #Reload the Configuration File
+umbriel config set layout.mode "'scrolling'" #Layout Scrolling All Workspaces
+umbriel msg workspace-set-layout scrolling #Layout Scrolling Focused Workspace
+umbriel config set layout.mode "'stacking'" #Layout Stacking All Workspaces
+umbriel msg workspace-set-layout stacking #Layout Stacking Focused Workspace
+umbriel msg window-set-region bottom #Stacking Window Bottom Half
+umbriel msg window-set-region bottom_left #Stacking Window Bottom Left Quarter
+umbriel msg window-set-region bottom_right #Stacking Window Bottom Right Quarter
+umbriel msg window-set-region left #Stacking Window Left Half
+umbriel msg window-set-region right #Stacking Window Righ Half
+umbriel msg window-set-region top #Stacking Window Top Half
+umbriel msg window-set-region top_left #Stacking Window Top Left Quarter
+umbriel msg window-set-region top_right #Stacking Window Top Right Quarter
+umbriel config set appearance.title_bar.mode "'off'" #Title Bars Off
+umbriel config set appearance.title_bar.mode "'on'" #Title Bars On
+umbriel msg window-toggle-floating #Toggle Floating Window
+umbriel msg window-toggle-fullscreen #Toggle Fullscreen Window
+umbriel msg window-toggle-maximize-to-edges #Toggle Maximize To Edges Window
+umbriel msg window-toggle-maximize #Toggle Maximize Window
+umbriel msg window-toggle-pinned #Toggle Pinned Window
+umbriel msg cheatsheet-toggle #Toggle the Keybind Cheatsheet
+umbriel msg window-center #Center Window
+~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.5 0.6 #Floating Size 50% x 60%
+~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.6 0.7 #Floating Size 60% x 70%
+~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.7 0.8 #Floating Size 70% x 80%
+~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.8 0.9 #Floating Size 80% x 90%
+~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.9 0.9 #Floating Size 90% x 90%
+~/Projects/fish/umbriel_scripts/float-resize-wins.fish 0.5 0.93 #Floating Size 50% x 93%
