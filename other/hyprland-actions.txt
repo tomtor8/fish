@@ -1,0 +1,5 @@
+hyprctl dispatch "hl.dsp.exec_cmd([[command]])" :Some Command
+hyprctl eval 'hl.config({ decoration = { dim_inactive = false } })' :Dim Disable
+hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.25 } })' :Dim Inactive Windows 25%
+hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.5 } })' :Dim Inactive Windows 50%
+hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.75 } })' :Dim Inactive Windows 75%

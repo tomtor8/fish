@@ -1,14 +1,15 @@
 #!/usr/bin/env fish
 
+set -l desktop (string lower -- $XDG_CURRENT_DESKTOP)
 set -l actions_file
 
-switch (string lower -- $XDG_CURRENT_DESKTOP)
+switch "$desktop"
     case umbriel
-        set actions_file ~/Projects/fish/umbriel_scripts/umbriel-actions.txt
+        set actions_file ~/Projects/fish/other/umbriel-actions.txt
     case hyprland
-        set actions_file ~/Projects/fish/umbriel_scripts/hyprland-actions.txt
+        set actions_file ~/Projects/fish/other/hyprland-actions.txt
     case niri
-        set actions_file ~/Projects/fish/umbriel_scripts/niri-actions.txt
+        set actions_file ~/Projects/fish/other/niri-actions.txt
     case '*'
         notify-send -i dialog-warning Warning "No actions are associated with the current desktop!"
         exit 1
