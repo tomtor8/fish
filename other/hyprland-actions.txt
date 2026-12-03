@@ -9,3 +9,4 @@ hyprctl dispatch 'hl.dsp.window.center()' #Window Center
 hyprctl dispatch 'hl.dsp.window.float({ action = "toggle" })' #Window Float Toggle
 hyprctl dispatch 'hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" })' #Window Fullscreen Toggle
 hyprctl dispatch 'hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" })' #Window Maximize Toggle
+noctalia msg nightlight-force-toggle #Night Light Force Toggle
