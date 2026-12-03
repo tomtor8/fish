@@ -1,28 +1,29 @@
 #!/usr/bin/env fish
 
-set -l desktop (string lower -- $XDG_CURRENT_DESKTOP)
+set -l zen_browser $HOME/.local/bin/zen
+set -l buku_bookmarks $HOME/.local/bin/buku
 
-if not command -q buku
+if not test -x $buku_bookmarks
     notify-send -i dialog-error Error "Buku bookmark manager not found!"
     exit 1
 end
 
-if not command -q zen
+if not test -x $zen_browser
     notify-send -i dialog-error Error "Zen browser binary not found!"
     exit 1
 end
 
 # Select the bookmark
 # Fuzzel exit status is captured automatically in $status
-set -l selection (~/.local/bin/buku --nostdin -p -f 5 | \
+set -l selection ($buku_bookmarks --nostdin -p -f 5 | \
     awk -F'\t' '{tag=($3!="") ? " # "$3 : ""; print $1 " | " $2 " " tag}' | \
     fuzzel --dmenu -p "Bookmarks > " --width=60)
 
-set exit_status $status
+set -l exit_status $status
 
 # Escape from fuzzel
 test $exit_status -eq 2
-and exit
+and exit 0
 
 # Other errors
 test $exit_status -eq 1
@@ -31,30 +32,21 @@ and begin
     exit 1
 end
 
-# Check if a selection was made (exit status 0) or if specific exit status 10 was triggered
-# A more "idiomatic" Fish way to handle the exit status check
-# exit status 10 is triggered by pressing `Alt+1`, exit status 0 is default `Enter`
 if test -z "$selection"
     notify-send -i dialog-error Error "Empty item selected in Fuzzel!"
     exit 1
 end
 
-set -l id (echo "$selection" | awk '{print $1}')
-set -l url (~/.local/bin/buku -p "$id" --format 1 | awk -F'\t' '{print $2}')
+set -l id (string split -f1 ' ' -- $selection)
+set -l url ($buku_bookmarks -p "$id" --format 1 | awk -F'\t' '{print $2}')
 
-set -l cmd "$HOME/.local/bin/zen --new-tab "(string escape -- $url)
-
-switch "$desktop"
-    case umbriel
-        umbriel msg spawn "$cmd"
-    case hyprland
-        hyprctl dispatch "hl.dsp.exec_cmd([[$cmd]])"
-    case niri
-        niri msg action spawn -- "$cmd"
-    case '*'
-        notify-send -i dialog-error Error "This desktop doesn't support the buku script!"
-        exit 1
+if test -z "$url"
+    notify-send -i dialog-error Error "Could not get URL for bookmark $id!"
+    exit 1
 end
+
+# run the command in a new session
+setsid -f $zen_browser --new-tab $url >/dev/null 2>&1
 or begin
     notify-send -i dialog-error Error "Zen browser failed to launch!"
     exit 1
