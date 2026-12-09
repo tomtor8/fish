@@ -21,6 +21,10 @@ umbriel msg window-set-region top_left #Stacking Window Top Left Quarter
 umbriel msg window-set-region top_right #Stacking Window Top Right Quarter
 umbriel config set appearance.title_bar.mode "'off'" #Title Bars Off
 umbriel config set appearance.title_bar.mode "'on'" #Title Bars On
+umbriel config set animation.dim_unfocused.dim 0.0 #Dim unfocused windows OFF
+umbriel config set animation.dim_unfocused.dim 0.25 #Dim unfocused windows 25%
+umbriel config set animation.dim_unfocused.dim 0.5 #Dim unfocused windows 50%
+umbriel config set animation.dim_unfocused.dim 0.75 #Dim unfocused windows 75%
 umbriel msg window-toggle-floating #Floating Window Toggle 
 umbriel msg window-toggle-fullscreen #Fullscreen Window Toggle 
 umbriel msg window-toggle-maximize-to-edges #Maximize To Edges Window Toggle
