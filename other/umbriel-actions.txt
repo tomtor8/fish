@@ -15,7 +15,7 @@ umbriel msg window-set-region bottom #Stacking Window Bottom Half
 umbriel msg window-set-region bottom_left #Stacking Window Bottom Left Quarter
 umbriel msg window-set-region bottom_right #Stacking Window Bottom Right Quarter
 umbriel msg window-set-region left #Stacking Window Left Half
-umbriel msg window-set-region right #Stacking Window Righ Half
+umbriel msg window-set-region right #Stacking Window Right Half
 umbriel msg window-set-region top #Stacking Window Top Half
 umbriel msg window-set-region top_left #Stacking Window Top Left Quarter
 umbriel msg window-set-region top_right #Stacking Window Top Right Quarter
