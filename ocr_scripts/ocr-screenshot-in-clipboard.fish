@@ -38,7 +38,11 @@ end
 
 sleep 0.5s
 
-grim -g (slurp -c "#74c7ecff" -d) - | wl-copy
+set -l geometry (slurp -c "#74c7ecff" -d)
+test -n "$geometry"
+or exit 0
+
+grim -g "$geometry" - | wl-copy
 
 sleep 0.5s
 
