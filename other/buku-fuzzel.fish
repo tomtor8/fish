@@ -1,6 +1,6 @@
 #!/usr/bin/env fish
 
-set -l zen_browser $HOME/.local/bin/zen
+set -l vivaldi_browser /opt/vivaldi/vivaldi
 set -l buku_bookmarks $HOME/.local/bin/buku
 
 if not test -x $buku_bookmarks
@@ -8,8 +8,8 @@ if not test -x $buku_bookmarks
     exit 1
 end
 
-if not test -x $zen_browser
-    notify-send -i dialog-error Error "Zen browser binary not found!"
+if not test -x $vivaldi_browser
+    notify-send -i dialog-error Error "Vivaldi browser binary not found!"
     exit 1
 end
 
@@ -46,8 +46,8 @@ if test -z "$url"
 end
 
 # run the command in a new session
-setsid -f $zen_browser --new-tab $url >/dev/null 2>&1
+setsid -f $vivaldi_browser --new-tab $url >/dev/null 2>&1
 or begin
-    notify-send -i dialog-error Error "Zen browser failed to launch!"
+    notify-send -i dialog-error Error "Vivaldi browser failed to launch!"
     exit 1
 end
