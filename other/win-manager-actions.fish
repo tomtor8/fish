@@ -2,6 +2,15 @@
 
 set -l desktop (string lower -- $XDG_CURRENT_DESKTOP)
 set -l actions_file
+set -l placeholder_text
+
+if test "$desktop" = hyprland
+    set -l hypr_settings $HOME/.config/hypr/lua/local-settings.lua
+    test -e $hypr_settings
+    and set placeholder_text (string match -rg '^\s*layout_global\s*=\s*"([^"]*)"' < $hypr_settings)
+else
+    set placeholder_text "$desktop"
+end
 
 switch "$desktop"
     case umbriel
@@ -23,7 +32,7 @@ end
 
 set -l pick (
     sort --ignore-case --stable --field-separator '#' --key 2,2 $actions_file |
-    fuzzel --dmenu --width 60 --prompt "Actions > " \
+    fuzzel --dmenu --width 60 --placeholder " Global layout: $placeholder_text" --prompt "Actions > " \
         --nth-delimiter="#" --accept-nth="1" --with-nth="2"
 )
 
