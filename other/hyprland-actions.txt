@@ -1,4 +1,12 @@
-hyprctl dispatch "hl.dsp.exec_cmd([[command]])" #Some Command
+hyprctl dispatch "hl.dsp.layout([[swapcol l]])" #Scrolling Swap Column Left
+hyprctl dispatch "hl.dsp.layout([[swapcol r]])" #Scrolling Swap Column Right
+hyprctl dispatch "hl.dsp.layout([[center]])" #Scrolling Center Column
+hyprctl dispatch "hl.dsp.layout([[colresize 0.5]])" #Scrolling 50% or 1/2 Column Width
+hyprctl dispatch "hl.dsp.layout([[orientationcenter]])" #Master Center
+hyprctl dispatch "hl.dsp.layout([[orientationright]])" #Master Right
+hyprctl dispatch "hl.dsp.layout([[orientationleft]])" #Master Left
+hyprctl dispatch "hl.dsp.layout([[orientationbottom]])" #Master Bottom
+hyprctl dispatch "hl.dsp.layout([[orientationtop]])" #Master Top
 hyprctl eval 'hl.config({ decoration = { dim_inactive = false } })' #Dim Disable
 hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.25 } })' #Dim Inactive Windows 25%
 hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.5 } })' #Dim Inactive Windows 50%
@@ -10,3 +18,6 @@ hyprctl dispatch 'hl.dsp.window.float({ action = "toggle" })' #Window Float Togg
 hyprctl dispatch 'hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" })' #Window Fullscreen Toggle
 hyprctl dispatch 'hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" })' #Window Maximize Toggle
 noctalia msg nightlight-force-toggle #Night Light Force Toggle
+sed -i -E 's/(layout_global = )".*"/\1"dwindle"/' ~/.config/hypr/lua/local-settings.lua #Layout Permanent Global Dwindle
+sed -i -E 's/(layout_global = )".*"/\1"scrolling"/' ~/.config/hypr/lua/local-settings.lua #Layout Permanent Global Scrolling
+sed -i -E 's/(layout_global = )".*"/\1"master"/' ~/.config/hypr/lua/local-settings.lua #Layout Permanent Global Master
