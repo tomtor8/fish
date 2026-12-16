@@ -21,3 +21,7 @@ noctalia msg nightlight-force-toggle #Night Light Force Toggle
 sed -i -E 's/(layout_global = )".*"/\1"dwindle"/' ~/.config/hypr/lua/local-settings.lua #Layout Permanent Global Dwindle
 sed -i -E 's/(layout_global = )".*"/\1"scrolling"/' ~/.config/hypr/lua/local-settings.lua #Layout Permanent Global Scrolling
 sed -i -E 's/(layout_global = )".*"/\1"master"/' ~/.config/hypr/lua/local-settings.lua #Layout Permanent Global Master
+hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "monocle" })' #Layout Active Workspace Monocle
+hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "scrolling" })' #Layout Active Workspace Scrolling
+hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "dwindle" })' #Layout Active Workspace Dwindle
+hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "master" })' #Layout Active Workspace Master
