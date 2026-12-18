@@ -1,7 +1,7 @@
 #!/usr/bin/env fish
 
-# add as many directories with music as you want
-set -l dirs ~/Code ~/Projects
+# add directories
+set -l dirs $HOME/Code $HOME/Projects $HOME/.local/share/dotfiles $HOME/.config/nvim $HOME/.config/hypr
 
 test -d ~/.cache/find_files; or mkdir -p ~/.cache/find_files
 
@@ -12,7 +12,7 @@ function update_db --inherit-variable dirs --inherit-variable file_cache
     for d in $dirs
         test -e $d; or continue # skip nonexistent dir
 
-        set -l file_paths (fd . -e lua -e fish -e py -e sh $d)
+        set -l file_paths (fd . $d)
         for file_path in $file_paths
             set file_path (string trim -- "$file_path")
             if test -f "$file_path"
