@@ -23,7 +23,7 @@ function update_db --inherit-variable query_dirs --inherit-variable dir_cache
         test -e "$clean_query_dir"; or continue
         set -a lines_for_dirs_db "$query_dir" # add itself to the db
 
-        set -l dir_paths (fd . --type directory "$clean_query_dir")
+        set -l dir_paths (fd . --type directory --no-ignore "$clean_query_dir")
         for dir_path in $dir_paths
             set dir_path (string trim -- "$dir_path")
             if test -d "$dir_path"

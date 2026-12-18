@@ -12,7 +12,7 @@ function update_db --inherit-variable dirs --inherit-variable file_cache
     for d in $dirs
         test -e $d; or continue # skip nonexistent dir
 
-        set -l file_paths (fd . -e md -e txt $d)
+        set -l file_paths (fd . --no-ignore -e md -e txt $d)
         for file_path in $file_paths
             set file_path (string trim -- "$file_path")
             if test -f "$file_path"

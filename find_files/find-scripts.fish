@@ -1,7 +1,10 @@
 #!/usr/bin/env fish
 
-# add directories
-set -l dirs $HOME/Code $HOME/Projects $HOME/.local/share/dotfiles $HOME/.config/nvim $HOME/.config/hypr
+# add as many directories as you want, separated by : replacements for FUZZEL
+set -l dirs $HOME/Code:CODE $HOME/Projects/fish:FISH_PROJ $HOME/.config/nvim:NVIM \
+    $HOME/.local/share/snippets:SNIPPETS $HOME/.config/hypr:HYPR \
+    $HOME/.local/share/dotfiles:DOTFILES
+# set -l dirs $HOME/Code $HOME/Projects $HOME/.local/share/dotfiles $HOME/.config/nvim $HOME/.config/hypr
 
 test -d ~/.cache/find_files; or mkdir -p ~/.cache/find_files
 
@@ -10,16 +13,19 @@ set -l file_cache ~/.cache/find_files
 function update_db --inherit-variable dirs --inherit-variable file_cache
     set -l lines_for_files_db
     for d in $dirs
-        test -e $d; or continue # skip nonexistent dir
-
-        set -l file_paths (fd . $d)
+        # split the query_dir along :
+        set -l matches (string match -rg -- '^([^:]+):(.*)$' "$d")
+        set -l clean_query_dir "$matches[1]"
+        set -l replacement (string trim "$matches[2]")
+        # if dir doesn't exist continue in loop
+        test -e "$clean_query_dir"; or continue
+        set -l file_paths (fd . --no-ignore --exclude 'appimages' $clean_query_dir)
         for file_path in $file_paths
             set file_path (string trim -- "$file_path")
             if test -f "$file_path"
-                set -l clean_file_path (string replace --all -r "(-|_)" " " -- "$file_path")
-                set -l split_file_path (string split -r -m3 / "$clean_file_path")
-                set -l combined_name "$split_file_path[-3]/$split_file_path[-2] > $split_file_path[-1]"
-                set -l line_for_files_db "$file_path:$combined_name"
+                set -l short_file_path (string replace "$clean_query_dir" "$replacement" -- "$file_path")
+                set -l clean_file_path (string replace --all -r "(-|_)" " " -- "$short_file_path")
+                set -l line_for_files_db "$file_path:$clean_file_path"
                 set -a lines_for_files_db "$line_for_files_db"
             end
         end
