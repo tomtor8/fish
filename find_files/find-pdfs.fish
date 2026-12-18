@@ -38,7 +38,7 @@ if not test -e "$file_cache/pdfs-db.txt"
     notify-send -i emblem-default "Created Database" "PDFs database created in .cache/find_files"
 end
 
-set -l chosen_line (fuzzel --dmenu --counter --nth-delimiter=":" --with-nth 2 --accept-nth 1 --width 80 --prompt="PDFs > " --placeholder=" 󰌑 Zathura 󰘵 1 Zen" < "$file_cache/pdfs-db.txt")
+set -l chosen_line (fuzzel --dmenu --counter --nth-delimiter=":" --with-nth 2 --accept-nth 1 --width 80 --prompt="PDFs > " --placeholder=" 󰌑 Zathura 󰘵 1 Vivaldi 󰘵 2 Zen" < "$file_cache/pdfs-db.txt")
 set -l fuzzel_status $status
 
 # on pressing Esc Fuzzel status is 2
@@ -53,13 +53,12 @@ end
 # $status 0 Return fuzzel value, opens in Zathura
 # $status 10 Alt+1 opens pdf in Zen;
 switch $fuzzel_status
-    case 0
-        # foot --app-id kew -e kew play $chosen_line &
-        zathura "$chosen_line" &
-        disown
-    case 10
-        ~/.local/bin/zen --new-tab "$chosen_line" &
-        disown
+    case 0 # Enter
+        setsid -f zathura "$chosen_line" >/dev/null 2>&1
+    case 10 # Alt+1
+        setsid -f /opt/vivaldi/vivaldi --new-tab "$chosen_line" >/dev/null 2>&1
+    case 11 # Alt+2
+        setsid -f $HOME/.local/bin/zen --new-tab "$chosen_line" >/dev/null 2>&1
     case '*'
         exit 0
 end

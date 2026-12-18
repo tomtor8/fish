@@ -37,7 +37,7 @@ if not test -e "$file_cache/text-files-db.txt"
     notify-send -i emblem-default "Created Database" "Text files database created in .cache/find_files"
 end
 
-set -l chosen_line (fuzzel --dmenu --counter --nth-delimiter=":" --with-nth 2 --accept-nth 1 --width 80 --prompt="Text Files > " --placeholder=" 󰌑 Kitty 󰘵 1 View only 󰘵 2 Foot 󰘵 3 Zen" < "$file_cache/text-files-db.txt")
+set -l chosen_line (fuzzel --dmenu --counter --nth-delimiter=":" --with-nth 2 --accept-nth 1 --width 80 --prompt="Text Files > " --placeholder=" 󰌑 Kitty 󰘵 1 View only 󰘵 2 Foot 󰘵 3 Vivaldi" < "$file_cache/text-files-db.txt")
 set -l fuzzel_status $status
 
 # on pressing Esc Fuzzel status is 2
@@ -53,18 +53,14 @@ end
 # $status 10 Alt+1 opens text file in kitty in read only mode
 # $status 11 Alt+1 opens text file in foot
 switch $fuzzel_status
-    case 0
-        kitty --app-id kitty-editor -e nvim "$chosen_line" &
-        disown
-    case 10
-        kitty --app-id kitty-editor -e nvim -M "$chosen_line" &
-        disown
-    case 11
-        foot --app-id foot-editor -e nvim "$chosen_line" &
-        disown
-    case 12
-        zen --new-tab "$chosen_line" &
-        disown
+    case 0 # Enter
+        setsid -f kitty --app-id kitty-editor -e nvim "$chosen_line" >/dev/null 2>&1
+    case 10 # Alt+1
+        setsid -f kitty --app-id kitty-editor -e nvim -M "$chosen_line" >/dev/null 2>&1
+    case 11 # Alt+2
+        setsid -f foot --app-id foot-editor -e nvim "$chosen_line" >/dev/null 2>&1
+    case 12 # Alt+3
+        setsid -f /opt/vivaldi/vivaldi --new-tab "$chosen_line" >/dev/null 2>&1
     case '*'
         exit 0
 end

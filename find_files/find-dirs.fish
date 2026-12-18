@@ -44,7 +44,7 @@ if not test -e "$dir_cache/dirs-db.txt"
     notify-send -i emblem-default "Created Database" "Directory database created in .cache/find_files"
 end
 
-set chosen_line (fuzzel --dmenu --counter --nth-delimiter=":" --with-nth 2 --accept-nth 1 --width 60 --prompt="$prompt" --placeholder=" 󰌑 Strata 󰘵 1 Yazi 󰘵 2 Kitty 󰘵 3 Zen 󰘵 4 Imv" < "$dir_cache/dirs-db.txt")
+set chosen_line (fuzzel --dmenu --counter --nth-delimiter=":" --with-nth 2 --accept-nth 1 --width 60 --prompt="$prompt" --placeholder=" 󰌑 Luciole 󰘵 1 Strata 󰘵 2 Yazi 󰘵 3 Vivaldi 󰘵 4 Imv" < "$dir_cache/dirs-db.txt")
 set -l fuzzel_status $status
 
 # on pressing Esc Fuzzel status is 2
@@ -59,21 +59,16 @@ end
 # $status 2 means fuzzel was exited using Esc, $status 0 Return fuzzel value
 # $status 10 Alt+1 plays in amberol; $11 Alt+2 eartag
 switch $fuzzel_status
-    case 0
-        strata "$chosen_line" &
-        disown
-    case 10
-        kitty --app-id yazi -e yazi "$chosen_line" &
-        disown
-    case 11
-        kitty --app-id kitty-editor -e nvim "$chosen_line" &
-        disown
-    case 12
-        zen --new-tab "$chosen_line" &
-        disown
-    case 13
-        imv "$chosen_line" &
-        disown
+    case 0 # enter
+        setsid -f luciole "$chosen_line" >/dev/null 2>&1
+    case 10 # Alt+1
+        setsid -f ~/.local/bin/strata "$chosen_line" >/dev/null 2>&1
+    case 11 # Alt+2
+        setsid -f kitty --app-id yazi -e yazi "$chosen_line" >/dev/null 2>&1
+    case 12 # Alt+3
+        setsid -f /opt/vivaldi/vivaldi --new-tab "$chosen_line" >/dev/null 2>&1
+    case 13 # Alt+4
+        setsid -f imv "$chosen_line" >/dev/null 2>&1
     case '*'
         exit 0
 end

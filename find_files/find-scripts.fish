@@ -53,15 +53,12 @@ end
 # $status 10 Alt+1 opens script file in kitty in read only mode
 # $status 11 Alt+1 opens script file in foot
 switch $fuzzel_status
-    case 0
-        kitty --app-id kitty-editor -e nvim "$chosen_line" &
-        disown
-    case 10
-        kitty --app-id kitty-editor -e nvim -M "$chosen_line" &
-        disown
-    case 11
-        foot --app-id foot-editor -e nvim "$chosen_line" &
-        disown
+    case 0 # Enter
+        setsid -f kitty --app-id kitty-editor -e nvim "$chosen_line" >/dev/null 2>&1
+    case 10 # Alt+1
+        setsid -f kitty --app-id kitty-editor -e nvim -M "$chosen_line" >/dev/null 2>&1
+    case 11 # Alt+2
+        setsid -f foot --app-id foot-editor -e nvim "$chosen_line" >/dev/null 2>&1
     case '*'
         exit 0
 end
