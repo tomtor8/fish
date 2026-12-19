@@ -1,9 +1,9 @@
 #!/usr/bin/env fish
 
 # add as many directories as you want, separated by : replacements for FUZZEL
-set -l dirs $HOME/Code:CODE $HOME/Projects/fish:FISH_PROJ $HOME/.config/nvim:NVIM \
-    $HOME/.local/share/snippets:SNIPPETS $HOME/.config/hypr:HYPR \
-    $HOME/.local/share/dotfiles:DOTFILES
+set -l dirs $HOME/Code:CODE $HOME/Projects/fish:FISH $HOME/.config/nvim:NVIM \
+    $HOME/.local/share/snippets:SNIPS $HOME/.config/hypr:HYPR \
+    $HOME/.local/share/dotfiles:DOTS
 # set -l dirs $HOME/Code $HOME/Projects $HOME/.local/share/dotfiles $HOME/.config/nvim $HOME/.config/hypr
 
 test -d ~/.cache/find_files; or mkdir -p ~/.cache/find_files
@@ -25,7 +25,8 @@ function update_db --inherit-variable dirs --inherit-variable file_cache
             if test -f "$file_path"
                 set -l short_file_path (string replace "$clean_query_dir" "$replacement" -- "$file_path")
                 set -l clean_file_path (string replace --all -r "(-|_)" " " -- "$short_file_path")
-                set -l line_for_files_db "$file_path:$clean_file_path"
+                set -l formatted_file_path (string replace -r '/([^/]*)$' ' > $1' -- "$clean_file_path")
+                set -l line_for_files_db "$file_path:$formatted_file_path"
                 set -a lines_for_files_db "$line_for_files_db"
             end
         end
