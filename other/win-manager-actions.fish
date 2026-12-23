@@ -8,6 +8,8 @@ if test "$desktop" = hyprland
     set -l hypr_settings $HOME/.config/hypr/lua/local-settings.lua
     test -e $hypr_settings
     and set placeholder_text (string match -rg '^\s*layout_global\s*=\s*"([^"]*)"' < $hypr_settings)
+else if test "$desktop" = umbriel
+    set placeholder_text (umbriel workspaces --json | jq -r '.[] | select(.focused) | .layout')
 else
     set placeholder_text "$desktop"
 end
