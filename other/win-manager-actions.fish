@@ -5,13 +5,12 @@ set -l actions_file
 set -l placeholder_text
 
 if test "$desktop" = hyprland
-    set -l hypr_settings $HOME/.config/hypr/lua/local-settings.lua
-    test -e $hypr_settings
-    and set placeholder_text (string match -rg '^\s*layout_global\s*=\s*"([^"]*)"' < $hypr_settings)
+    # // "unknown" is a fallback
+    set placeholder_text (hyprctl -j activeworkspace | jq -r '.tiledLayout // "unknown"')
 else if test "$desktop" = umbriel
     set placeholder_text (umbriel workspaces --json | jq -r '.[] | select(.focused) | .layout')
 else
-    set placeholder_text "$desktop"
+    set placeholder_text "unknown"
 end
 
 switch "$desktop"
@@ -34,7 +33,7 @@ end
 
 set -l pick (
     sort --ignore-case --stable --field-separator '#' --key 2,2 $actions_file |
-    fuzzel --dmenu --width 60 --placeholder " Global layout: $placeholder_text" --prompt "Actions > " \
+    fuzzel --dmenu --width 60 --placeholder " Current layout: $placeholder_text" --prompt "Actions > " \
         --nth-delimiter="#" --accept-nth="1" --with-nth="2"
 )
 
