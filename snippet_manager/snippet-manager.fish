@@ -7,14 +7,17 @@ if not test -f "$snippet_file"
 end
 
 # Select snippet via Fuzzel
-set -l selected_line (fzf --delimiter "::" --with-nth '{1}' \
+set -l selected_line (cat "$snippet_file" | sort | \
+    fzf --delimiter "::" --with-nth '{1}' \
     --accept-nth 2 --header "ONE LINERS" < "$snippet_file")
 set selected_line (string trim -- "$selected_line")
 
 if test -n "$selected_line"
     wl-copy -- "$selected_line"
     echo "One-liner copied to clipboard:"
-    set_color --bold green; echo "$selected_line"; set_color normal
+    set_color --bold green
+    echo "$selected_line"
+    set_color normal
 else
     echo "Nothing selected!"
 end
