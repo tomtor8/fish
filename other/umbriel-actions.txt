@@ -1,15 +1,11 @@
-umbriel config set layout.mode "'dwindle'" #Layout Dwindle All Workspaces for Session
 umbriel msg workspace-set-layout dwindle #Layout Dwindle Focused Workspace
-umbriel config set layout.mode "'master'" #Layout Master All Workspaces for Session
 umbriel msg workspace-set-layout master #Layout Master Focused Workspace
 umbriel msg workspace-move-down #Move Focused Workspace Down the List
 umbriel msg workspace-move-up #Move Focused Workspace Up the List
 umbriel msg workspace-move-to-output-left #Move Workspace to the Left Monitor/Output
 umbriel msg workspace-move-to-output-right #Move Workspace to the Right Monitor/Output
 umbriel msg config-reload #Reload the Configuration File
-umbriel config set layout.mode "'scrolling'" #Layout Scrolling All Workspaces for Session
 umbriel msg workspace-set-layout scrolling #Layout Scrolling Focused Workspace
-umbriel config set layout.mode "'stacking'" #Layout Stacking All Workspaces for Session
 umbriel msg workspace-set-layout stacking #Layout Stacking Focused Workspace
 umbriel msg window-set-region bottom #Stacking Window Bottom Half
 umbriel msg window-set-region bottom_left #Stacking Window Bottom Left Quarter
