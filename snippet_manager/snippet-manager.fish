@@ -1,8 +1,13 @@
 #!/usr/bin/env fish
 
 set -l snippet_file "$HOME/.local/share/snippets/one_liners/one-liners.txt"
-if not test -f "$snippet_file"
-    notify-send "Snippet Picker" "File $snippet_file not found."
+if not test -e "$snippet_file"
+    # check if in graphical session
+    if set -q WAYLAND_DISPLAY
+        notify-send "Snippet Picker" "File $snippet_file not found."
+    else
+        echo "File $snippet_file not found."
+    end
     exit 1
 end
 
@@ -13,8 +18,10 @@ set -l selected_line (cat "$snippet_file" | sort | \
 set selected_line (string trim -- "$selected_line")
 
 if test -n "$selected_line"
-    wl-copy -- "$selected_line"
-    echo "One-liner copied to clipboard:"
+    if set -q WAYLAND_DISPLAY
+        wl-copy -- "$selected_line"
+        echo "One-liner copied to clipboard:"
+    end
     set_color --bold green
     echo "$selected_line"
     set_color normal
