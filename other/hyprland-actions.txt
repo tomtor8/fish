@@ -1,27 +1,36 @@
-hyprctl dispatch "hl.dsp.layout([[swapcol l]])" #Scrolling Swap Column Left
-hyprctl dispatch "hl.dsp.layout([[swapcol r]])" #Scrolling Swap Column Right
-hyprctl dispatch "hl.dsp.layout([[center]])" #Scrolling Center Column
-hyprctl dispatch "hl.dsp.layout([[colresize 0.5]])" #Scrolling 50% or 1/2 Column Width
-hyprctl dispatch "hl.dsp.layout([[orientationcenter]])" #Master Center
-hyprctl dispatch "hl.dsp.layout([[orientationright]])" #Master Right
-hyprctl dispatch "hl.dsp.layout([[orientationleft]])" #Master Left
-hyprctl dispatch "hl.dsp.layout([[orientationbottom]])" #Master Bottom
-hyprctl dispatch "hl.dsp.layout([[orientationtop]])" #Master Top
-hyprctl eval 'hl.config({ decoration = { dim_inactive = false } })' #Dim Disable
-hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.25 } })' #Dim Inactive Windows 25%
-hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.5 } })' #Dim Inactive Windows 50%
-hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.75 } })' #Dim Inactive Windows 75%
-hyprctl dispatch 'hl.dsp.group.lock("toggle")' #Group Lock Toggle
+hyprctl dispatch "hl.dsp.layout([[swapcol l]])" #Swap column left - scrolling
+hyprctl dispatch "hl.dsp.layout([[swapcol r]])" #Swap column right - scrolling
+hyprctl dispatch "hl.dsp.layout([[center]])" #Center column - scrolling
+hyprctl dispatch "hl.dsp.layout([[colresize 0.25]])" #Resize column to 25% or 1/4 width - scrolling
+hyprctl dispatch "hl.dsp.layout([[colresize 0.34]])" #Resize column to 34% or 1/3 width - scrolling
+hyprctl dispatch "hl.dsp.layout([[colresize 0.5]])" #Resize column to 50% or 1/2 width - scrolling
+hyprctl dispatch "hl.dsp.layout([[colresize 0.66]])" #Resize column to 66% or 2/3 width - scrolling
+hyprctl dispatch "hl.dsp.layout([[colresize 0.75]])" #Resize column to 75% or 3/4 width - scrolling
+hyprctl dispatch "hl.dsp.layout([[orientationcenter]])" #Master center
+hyprctl dispatch "hl.dsp.layout([[orientationright]])" #Master right
+hyprctl dispatch "hl.dsp.layout([[orientationleft]])" #Master left
+hyprctl dispatch "hl.dsp.layout([[orientationbottom]])" #Master bottom
+hyprctl dispatch "hl.dsp.layout([[orientationtop]])" #Master top
+hyprctl eval 'hl.config({ decoration = { dim_inactive = false } })' #Dim disable
+hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.25 } })' #Dim inactive windows 25%
+hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.5 } })' #Dim inactive windows 50%
+hyprctl eval 'hl.config({ decoration = { dim_inactive = true, dim_strength = 0.75 } })' #Dim inactive windows 75%
+hyprctl dispatch 'hl.dsp.group.lock("toggle")' #Group lock toggle
 noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet #Cheatsheet
-hyprctl dispatch 'hl.dsp.window.center()' #Window Center
-hyprctl dispatch 'hl.dsp.window.float({ action = "toggle" })' #Window Float Toggle
-hyprctl dispatch 'hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" })' #Window Fullscreen Toggle
-hyprctl dispatch 'hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" })' #Window Maximize Toggle
-noctalia msg nightlight-force-toggle #Night Light Force Toggle
-sed -i -E 's/(layout_global = )".*"/\1"dwindle"/' ~/.config/hypr/lua/local-settings.lua #Layout Permanent Global Dwindle
-sed -i -E 's/(layout_global = )".*"/\1"scrolling"/' ~/.config/hypr/lua/local-settings.lua #Layout Permanent Global Scrolling
-sed -i -E 's/(layout_global = )".*"/\1"master"/' ~/.config/hypr/lua/local-settings.lua #Layout Permanent Global Master
-hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "monocle" })' #Layout Active Workspace Monocle
-hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "scrolling" })' #Layout Active Workspace Scrolling
-hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "dwindle" })' #Layout Active Workspace Dwindle
-hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "master" })' #Layout Active Workspace Master
+hyprctl dispatch 'hl.dsp.window.center()' #Window center
+hyprctl dispatch 'hl.dsp.window.float({ action = "toggle" })' #Window float toggle
+hyprctl dispatch 'hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" })' #Window fullscreen toggle
+hyprctl dispatch 'hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" })' #Window maximize toggle
+noctalia msg nightlight-force-toggle #Night light force toggle
+noctalia msg lockscreen-widgets-toggle-edit #Edit lockscreen widgets toggle
+noctalia msg bar-toggle #Status bar toggle
+sleep 1 && noctalia msg screenshot-annotate #Screenshot and annotate
+sleep 1 && noctalia msg screenshot-region --no-save-to-file --copy-to-clipboard #Screenshot region only to clipboard
+sleep 1 && noctalia msg screenshot-fullscreen --no-save-to-file --copy-to-clipboard #Screenshot fullscreen only to clipboard
+sed -i -E 's/(layout_global = )".*"/\1"dwindle"/' ~/.config/hypr/lua/local-settings.lua #Layout permanent global dwindle
+sed -i -E 's/(layout_global = )".*"/\1"scrolling"/' ~/.config/hypr/lua/local-settings.lua #Layout permanent global scrolling
+sed -i -E 's/(layout_global = )".*"/\1"master"/' ~/.config/hypr/lua/local-settings.lua #Layout permanent global master
+hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "monocle" })' #Layout active workspace monocle
+hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "scrolling" })' #Layout active workspace scrolling
+hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "dwindle" })' #Layout active workspace dwindle
+hyprctl eval 'hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().name), layout = "master" })' #Layout active workspace master
